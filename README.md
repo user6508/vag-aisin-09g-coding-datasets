@@ -14,16 +14,16 @@ Community reference for coding Aisin 09G (VAG) automatic transmissions: coding f
 
 It consists of a high byte and a low byte. The decimal value of each bit is fixed, so you can calculate the coding by simply adding the values of the bits you want.
 
-| Byte | Bit | Dec value | Function (community label file) | Verified |
-|------|-----|-----------|----------------------------------|----------|
-| High | 0 | 256 | Engine braking on downhill active | no |
-| High | 1 | 512 | Hide gear number on MFA in "D" | no |
-| High | 5 | 8192 | Paddle support (possibly High RPM shift points) | partly |
-| Low | 0 | 1 | Paddles work only in manual mode (not in D/S) | yes |
-| Low | 2 | 4 | Disable engine braking below 65 km/h | no |
-| Low | 3 | 8 | DSP (driving style adaptation) active | no |
-| Low | 4 | 16 | Disable Hill Hold | no |
-| Low | 6 | 64 | Smooth torque converter lock-up | no |
+| Byte | Bit | Dec value | Function (community label file) |
+|------|-----|-----------|----------------------------------|
+| High | 0 | 256 | Engine braking on downhill active |
+| High | 1 | 512 | Hide gear number on MFA in "D" |
+| High | 5 | 8192 | Paddle support (possibly High RPM shift points) |
+| Low | 0 | 1 | Paddles work only in manual mode (not in D/S) |
+| Low | 2 | 4 | Disable engine braking below 65 km/h |
+| Low | 3 | 8 | DSP (driving style adaptation) active |
+| Low | 4 | 16 | Disable Hill Hold |
+| Low | 6 | 64 | Smooth torque converter lock-up |
 
 All other bits are unknown. Do not set them.
 
