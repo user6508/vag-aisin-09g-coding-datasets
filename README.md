@@ -53,19 +53,19 @@ Any calculator in programmer mode (or Windows Calculator) works for hex/dec.
 
 ## Known codings
 
-| Dec | Hex (16-bit) | Active bits | 20-byte example | Notes |
-|-----|--------------|-------------|-----------------|-------|
-| 8 | `0008` | 1.3 | `0101000008...` | Audi A3 8P, Octavia 1Z (pre-2005), Touran (pre-2005) |
-| 12 | `000C` | 1.2, 1.3 | `010100000C...` | Skoda Rapid 2016+ factory |
-| 72 | `0048` | 1.3, 1.6 | `0101000048...` | Octavia 1Z (2006+), Golf 5M, Passat, Polo 9N |
-| 328 | `0148` | 0.0, 1.3, 1.6 | `0101000148...` | Golf 5K, Tiguan RoW |
-| 840 | `0348` | 0.0, 0.1, 1.3, 1.6 | `0101000348...` | Tiguan NAR |
-| 8196 | `2004` | 0.5, 1.2 | `0101002004...` | DSP removed. Reported as bad (about 10 l/100 km) |
-| 8201 | `2009` | 0.5, 1.0, 1.3 | `0101002009...` | Audi TT 8N |
-| 8204 | `200C` | 0.5, 1.2, 1.3 | `010100200C...` | Popular "high revs" coding. Reported as best by two authors |
-| 8264 | `2048` | 0.5, 1.3, 1.6 | `0101002048...` | Audi A3 / VW Jetta per VCDS list. Same as 8268 without bit 1.2 |
-| 8268 | `204C` | 0.5, 1.2, 1.3, 1.6 | `010100204C...` | 8204 + smooth lock-up. Softer 1-2 shift |
-| 8520 | `2148` | 0.0, 0.5, 1.3, 1.6 | `0101002148...` | Audi TT RS. **Caused gearbox and pump errors on Rapid 09G927158AL** |
+| Dec | Hex (16-bit) | Notes |
+|-----|--------------|-------|
+| 8 | `0008` | Audi A3 8P, Octavia 1Z (pre-2005), Touran (pre-2005) |
+| 12 | `000C` | Skoda Rapid 2016+ factory |
+| 72 | `0048` | Octavia 1Z (2006+), Golf 5M, Passat, Polo 9N |
+| 328 | `0148` | Golf 5K, Tiguan RoW |
+| 840 | `0348` | Tiguan NAR |
+| 8196 | `2004` | DSP removed. Reported as bad (about 10 l/100 km) |
+| 8201 | `2009` | Audi TT 8N |
+| 8204 | `200C` | Popular "high revs" coding. Reported as best by two authors |
+| 8264 | `2048` | Audi A3 / VW Jetta per VCDS list. Same as 8268 without bit 1.2 |
+| 8268 | `204C` | 8204 + smooth lock-up. Softer 1-2 shift |
+| 8520 | `2148` | Audi TT RS. **Caused gearbox and pump errors on Rapid 09G927158AL** |
 
 ## After writing
 
