@@ -2,7 +2,7 @@
 
 Community reference for coding Aisin 09G (VAG) automatic transmissions: coding formats, bit values, how to calculate and write the value.
 
-> **Warning:** coding affects how the transmission behaves. The data comes from community posts (Drive2, VCDS label files), is not official VAG documentation, and many bit meanings are unverified. Use at your own risk and always save the original coding first.
+> **Warning:** coding affects how the transmission behaves. The data comes from community posts, is not official VAG documentation, and many bit meanings are unverified. Use at your own risk and always save the original coding first.
 
 ## Two coding formats
 
@@ -47,17 +47,13 @@ Any calculator in programmer mode (or Windows Calculator) works for hex/dec.
 
 ## Writing the value
 
-- **7-digit coding (3 bytes):** enter the decimal value padded with zeros, e.g. `0008204`.
+- **7-digit coding (3 bytes):** enter the decimal value padded without zeros, e.g. `8204`.
 - **20-byte coding:** keep `010100` at the start and the zeros at the end, and **write the value as HEX** in digits 7-10:
 
 ```
 010100 200C 000000000000000000000000000000
        ^^^^ 16-bit value in HEX (8204 dec)
 ```
-
-> **Common mistake:** do not copy the decimal digits into the 20-byte string. `0008520` is decimal, so writing `000852000C...` is wrong. The correct hex for 8520 is `2148`.
-
-The prefix differs by engine (`010100` for most, `010200` for 1.4/1.8 TFSI, `010500` for 1.6 CPDA, per a Skoda manual). Always keep the prefix and trailing zeros from your car's current coding and change only digits 7-10.
 
 ## Known codings
 
@@ -79,12 +75,6 @@ Application notes come from the VCDS "Coding Help" list and the posts below. Act
 
 ## After writing
 
-1. Reset adaptations in the gearbox (adaptation groups 1 and 2).
+1. Reset adaptations in the gearbox - OPTIONAL (adaptation groups 1 (throttle adaptation) and 2(pressure adaptation).
 2. Expect aggressive behavior for 3-4 days (about 100 km) until the ECU re-learns.
 3. If errors appear, write the original coding back.
-
-## Sources
-
-- [Part 1: calculator and LCode](https://www.drive2.ru/l/510735521681507035/)
-- [Part 2: long coding in VCDS](https://www.drive2.ru/l/512637401919651996/)
-- [20-byte coding on Skoda Rapid](https://www.drive2.ru/l/556884223722522570/)
