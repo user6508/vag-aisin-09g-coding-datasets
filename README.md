@@ -8,7 +8,7 @@ Community reference for coding Aisin 09G (VAG) automatic transmissions: coding f
 
 | ECU type | Format | Example (standard) | Where the value lives |
 |----------|--------|--------------------|-----------------------|
-| Older 09G (e.g. 09G 927 750) | 7 decimal digits = 3 bytes (24 bit) | `0000072` = hex `000048` | last 2 bytes of the 3 |
+| 09G| 7 decimal digits = 3 bytes (24 bit) | `0000072` = hex `000048` | last 2 bytes of the 3 |
 
 ## The 16-bit value
 
