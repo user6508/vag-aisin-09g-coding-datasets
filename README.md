@@ -129,9 +129,9 @@ Example: 8204 = `00100000 00001100` = bit H5 (8192) + bit L3 (8) + bit L2 (4).
 | 72 | `0048` | Octavia 1Z (2006+), Golf 5M, Passat, Polo 9N |
 | 328 | `0148` | Golf 5K, Tiguan RoW |
 | 840 | `0348` | Tiguan NAR |
-| 8196 | `2004` | DSP removed. Reported as bad (about 10 l/100 km) |
+| 8196 | `2004` | DSP removed. |
 | 8201 | `2009` | Audi TT 8N |
-| 8204 | `200C` | Popular "high revs" coding. Reported as best by two authors |
+| 8204 | `200C` | Popular coding. |
 | 8264 | `2048` | Audi A3 / VW Jetta per VCDS list. Same as 8268 without bit 1.2 |
 | 8268 | `204C` | 8204 + smooth lock-up. Softer 1-2 shift |
 | 8520 | `2148` | Audi TT RS. **Caused gearbox and pump errors on Rapid 09G927158AL** |
