@@ -4,14 +4,11 @@ Community reference for coding Aisin 09G (VAG) automatic transmissions: coding f
 
 > **Warning:** coding affects how the transmission behaves. The data comes from community posts, is not official VAG documentation, and many bit meanings are unverified. Use at your own risk and always save the original coding first.
 
-## Two coding formats
+## Coding format
 
 | ECU type | Format | Example (standard) | Where the value lives |
 |----------|--------|--------------------|-----------------------|
 | Older 09G (e.g. 09G 927 750) | 7 decimal digits = 3 bytes (24 bit) | `0000072` = hex `000048` | last 2 bytes of the 3 |
-| 2015-2016+ (09G 927 749xx, 09G 927 158AL) | 20 bytes = 40 hex digits | `010100000C000000000000000000000000000000` | bytes 3-4 (hex digits 7-10) |
-
-Both formats carry the **same 16-bit value**. Only its location differs.
 
 ## The 16-bit value
 
@@ -48,7 +45,6 @@ Any calculator in programmer mode (or Windows Calculator) works for hex/dec.
 ## Writing the value
 
 - **7-digit coding (3 bytes):** enter the decimal value padded without zeros, e.g. `8204`.
-- **20-byte coding:** keep `010100` at the start and the zeros at the end, and **write the value as HEX** in digits 7-10:
 
 ```
 010100 200C 000000000000000000000000000000
@@ -70,8 +66,6 @@ Any calculator in programmer mode (or Windows Calculator) works for hex/dec.
 | 8264 | `2048` | 0.5, 1.3, 1.6 | `0101002048...` | Audi A3 / VW Jetta per VCDS list. Same as 8268 without bit 1.2 |
 | 8268 | `204C` | 0.5, 1.2, 1.3, 1.6 | `010100204C...` | 8204 + smooth lock-up. Softer 1-2 shift |
 | 8520 | `2148` | 0.0, 0.5, 1.3, 1.6 | `0101002148...` | Audi TT RS. **Caused gearbox and pump errors on Rapid 09G927158AL** |
-
-Application notes come from the VCDS "Coding Help" list and the posts below. Active bits were decoded from the hex value with the bit table above.
 
 ## After writing
 
