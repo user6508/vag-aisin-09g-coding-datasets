@@ -8,17 +8,23 @@ Community reference for coding Aisin 09G (VAG) automatic transmissions: coding f
 
 | ECU type | Format | Example (standard) | Where the value lives |
 |----------|--------|--------------------|-----------------------|
-| 09G| 7 decimal digits = 3 bytes (24 bit) | `0000072` = hex `000048` | last 2 bytes of the 3 |
+| 09G (e.g. 09G 927 750xx) | 7 decimal digits = 3 bytes (24 bit) | `0000072` = hex `000048` | last 2 bytes of the 3 |
+| 09G, early version (e.g. 09G 927 749 A) | 6 HEX digits = 3 bytes (24 bit) | `000048` (= `0000072` in the 7-digit format) | last 2 bytes of the 3 |
+| 09G, newer (20-byte coding) | 20 bytes in HEX | `010100 200C 000…` | bytes 4-5 (digits 7-10), see [Writing the value](#writing-the-value) |
+
+The 6-digit HEX coding is the same value as the 7-digit decimal one, just written in hex (e.g. factory `000348` = `0000840`). The 7-digit decimal values must not be entered into 20-byte units.
 
 ## The 16-bit value
 
 It consists of a high byte and a low byte. The decimal value of each bit is fixed, so you can calculate the coding by simply adding the values of the bits you want.
 
+Byte 1 = high byte (H), Byte 2 = low byte (L); bit 0 is the least significant (value 1). Drive2 posts count bytes from 0 and VCDS shows them as "Bytes 01 and 02".
+
 | Byte | Bit | Dec value | Function (community label file) |
 |------|-----|-----------|----------------------------------|
 | High | 0 | 256 | Engine braking on downhill active |
 | High | 1 | 512 | Hide gear number on MFA in "D" |
-| High | 5 | 8192 | Paddle support (possibly High RPM shift points) |
+| High | 5 | 8192 | Paddle support / shift hint (in practice higher shift RPM, unconfirmed) |
 | Low | 0 | 1 | Paddles work only in manual mode (not in D/S) |
 | Low | 2 | 4 | Disable engine braking below 65 km/h |
 | Low | 3 | 8 | DSP (driving style adaptation) active |
@@ -32,7 +38,7 @@ All other bits are unknown. Do not set them.
 **Method A: add the decimal values**
 
 1. Pick the bits from the table.
-2. Add their decimal values. Example: bit 5 (8192) + bit 3 (8) + bit 2 (4) = **8204**.
+2. Add their decimal values. Example: H5 (8192) + L3 (8) + L2 (4) = **8204**.
 3. Write the result as 7 digits: `0008204`.
 
 **Method B: convert**
@@ -66,7 +72,9 @@ Which bits are set in each known coding. **H** = high byte (Byte 1), **L** = low
 
 ## Writing the value
 
-- **7-digit coding (3 bytes):** enter the decimal value padded without zeros, e.g. `8204`.
+- **7-digit coding (3 bytes):** enter the decimal value padded to 7 digits, e.g. `0008204`.
+- **6-digit HEX coding (early 09G 927 749):** enter the 16-bit value in HEX after `00`, e.g. `00 20 0C` (= 8204). Factory value of 09G 927 749 A: `00 03 48`.
+- **20-byte coding:** write the 16-bit value in **HEX** into digits 7–10 (not decimal), e.g. `200C`.
 
 ```
 010100 200C 000000000000000000000000000000
@@ -80,17 +88,21 @@ Which bits are set in each known coding. **H** = high byte (Byte 1), **L** = low
 | 8 | `0008` | Audi A3 8P, Octavia 1Z (pre-2005), Touran (pre-2005) |
 | 12 | `000C` | Skoda Rapid 2016+ factory |
 | 72 | `0048` | Octavia 1Z (2006+), Golf 5M, Passat, Polo 9N |
+| 76 | `004C` | Untested, no confirmed use |
 | 328 | `0148` | Golf 5K, Tiguan RoW |
 | 840 | `0348` | Tiguan NAR |
 | 8196 | `2004` | DSP removed. |
+| 8200 | `2008` | Mentioned as an Audi TT variant next to 8201 |
 | 8201 | `2009` | Audi TT 8N |
 | 8204 | `200C` | Popular coding. |
-| 8264 | `2048` | Audi A3 / VW Jetta per VCDS list. Same as 8268 without bit 1.2 |
+| 8264 | `2048` | Audi A3 / VW Jetta (vwcoding.ru). Same as 8268 without bit L2 (value 4) |
 | 8268 | `204C` | 8204 + smooth lock-up. Softer 1-2 shift |
-| 8520 | `2148` | Audi TT RS. **Caused gearbox and pump errors on Rapid 09G927158AL** |
+| 8460 | `210C` | Unverified, seen in a forum snippet only |
+| 8520 | `2148` | Tiguan 2013+ (newer HW/SW). **Caused gearbox and pump errors on Rapid 09G927158AL** |
+| 8524 | `214C` | Experimental ("Full Assistance Edition" on vwcoding.ru), unverified |
 
 ## After writing
 
-1. Reset adaptations in the gearbox - OPTIONAL (adaptation groups 1 (throttle adaptation) and 2(pressure adaptation).
+1. Reset adaptations in the gearbox (adaptation groups 1 and 2) - recommended.
 2. Expect aggressive behavior for 3-4 days (about 100 km) until the ECU re-learns.
 3. If errors appear, write the original coding back.
